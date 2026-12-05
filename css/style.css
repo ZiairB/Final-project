@@ -1,33 +1,361 @@
+
+/* VENT HAVEN MUSEUM WEBSITE */
+
+:root {
+    --navy: #101A2C;
+    --dark: #080F1C;
+    --blue: #1B2D46;
+    --gold: #C5A15D;
+    --light-gold: #E0BD78;
+    --cream: #F4EBDD;
+    --muted: #CBD1DA;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
+    margin: 0;
+    background: var(--navy);
+    color: var(--cream);
+    font-family: Georgia, serif;
+    line-height: 1.7;
 }
 
-header {
-    background-color: #003366;
-    color: white;
+img {
+    max-width: 100%;
+}
+
+/* HEADER */
+
+.site-header, .site-footer {
+    background: var(--dark);
     text-align: center;
-    padding: 20px;
+    padding: 30px 20px;
+    border-bottom: 2px solid var(--gold);
 }
 
-nav {
-    background-color: #0055aa;
-    padding: 10px;
+.site-header h1 {
+    color: var(--gold);
+    letter-spacing: 4px;
 }
 
-nav a {
-    color: white;
+.site-header p {
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.gold-line, .gold-divider {
+    background: var(--gold);
+    width: 70px;
+    height: 3px;
+    margin: 15px auto;
+}
+
+/* NAVIGATION */
+
+.main-nav {
+    background: var(--blue);
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 35px;
+    padding: 18px;
+}
+
+.main-nav a {
+    color: var(--cream);
     text-decoration: none;
-    margin: 10px;
 }
 
-main {
+.main-nav a:hover,
+.main-nav a.active {
+    color: var(--light-gold);
+}
+
+/* BUTTONS */
+
+.gold-button, .outline-button {
+    display: inline-block;
+    padding: 12px 24px;
+    text-decoration: none;
+    font-size: 13px;
+    margin: 5px;
+}
+
+.gold-button {
+    background: var(--gold);
+    color: var(--dark);
+}
+
+.outline-button {
+    border: 1px solid var(--gold);
+    color: var(--light-gold);
+}
+
+.gold-button:hover {
+    background: var(--light-gold);
+}
+
+.outline-button:hover {
+    background: var(--gold);
+    color: var(--dark);
+}
+
+.text-link {
+    color: var(--light-gold);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.section-label {
+    color: var(--gold);
+    letter-spacing: 2px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* HOME PAGE */
+
+.home-hero, .about-hero, .visit-hero {
+    text-align: center;
+    padding: 80px 8%;
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    border-bottom: 2px solid var(--gold);
+}
+
+.home-hero h2 {
+    font-size: 48px;
+}
+
+.home-hero p, .gallery-hero p,
+.about-hero p, .visit-hero p {
+    color: var(--muted);
+    max-width: 750px;
+    margin: 20px auto;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* HOME INTRODUCTION - NO BUILDING IMAGE */
+
+.building-section {
+    display: block;
+    max-width: 950px;
+    margin: auto;
+    padding: 70px 8%;
+}
+
+.building-description h2 {
+    font-size: 35px;
+}
+
+/* COLLECTION AND GALLERY */
+
+.home-collection, .museum-gallery {
+    background: var(--blue);
+    padding: 70px 6%;
+}
+
+.section-heading, .gallery-heading {
+    text-align: center;
+    margin: 0 auto 40px;
+}
+
+.section-heading h2, .gallery-heading h2 {
+    font-size: 34px;
+}
+
+.section-heading p, .gallery-heading p {
+    color: var(--muted);
+}
+
+.home-card-grid, .museum-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.home-card, .museum-gallery-card {
+    background: var(--navy);
+    border: 1px solid var(--gold);
+    overflow: hidden;
+}
+
+.home-card img, .museum-gallery-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+    border-bottom: 3px solid var(--gold);
+}
+
+.home-card-content, .museum-gallery-card figcaption {
     padding: 20px;
 }
 
-footer {
-    background-color: #003366;
-    color: white;
+.home-card h3, .museum-gallery-card h3 {
+    color: var(--light-gold);
+}
+
+.home-card p, .museum-gallery-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.home-card:hover, .museum-gallery-card:hover {
+    transform: translateY(-5px);
+    transition: 0.3s;
+}
+
+.collection-button {
     text-align: center;
-    padding: 15px;
+    margin-top: 35px;
+}
+
+/* GALLERY */
+
+.gallery-hero {
+    background:
+        linear-gradient(rgba(8,15,28,.65), rgba(8,15,28,.8)),
+        url("../images/museum-building.jpg") center/cover;
+    text-align: center;
+    padding: 100px 8%;
+}
+
+.gallery-hero h2 {
+    font-size: 45px;
+}
+
+.gallery-intro {
+    text-align: center;
+    max-width: 850px;
+    padding: 60px 20px;
+    margin: auto;
+}
+
+.gallery-intro p {
+    color: var(--muted);
+}
+
+/* ABOUT */
+
+.about-hero h2, .visit-hero h2 {
+    font-size: 42px;
+}
+
+.about-content, .visit-content {
+    max-width: 1050px;
+    margin: auto;
+    padding: 65px 25px;
+}
+
+.about-content h2 {
+    color: var(--light-gold);
+    margin-top: 35px;
+}
+
+.about-content p {
+    color: var(--muted);
+}
+
+.about-image {
+    width: 100%;
+    max-height: 430px;
+    object-fit: cover;
+    border: 2px solid var(--gold);
+    padding: 5px;
+    margin: 25px 0;
+}
+
+/* VISIT */
+
+.visit-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.visit-card {
+    background: var(--blue);
+    padding: 25px;
+    border-top: 4px solid var(--gold);
+}
+
+.visit-card h3 {
+    color: var(--light-gold);
+}
+
+.visit-card p {
+    color: var(--muted);
+}
+
+/* CLOSING SECTIONS */
+
+.history-highlight, .gallery-closing, .visit-closing {
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.history-highlight h2, .gallery-closing h2,
+.visit-closing h2 {
+    font-size: 34px;
+}
+
+.history-highlight p, .gallery-closing p,
+.visit-closing p {
+    color: var(--muted);
+    max-width: 700px;
+    margin: 20px auto;
+}
+
+/* FOOTER */
+
+.site-footer {
+    border-top: 2px solid var(--gold);
+    border-bottom: none;
+}
+
+.site-footer h2 {
+    color: var(--gold);
+    letter-spacing: 3px;
+}
+
+.site-footer p {
+    color: var(--muted);
+}
+
+.copyright {
+    font-size: 12px;
+}
+
+/* MOBILE DESIGN */
+
+@media (max-width: 700px) {
+    .building-section,
+    .home-card-grid,
+    .museum-gallery-grid,
+    .visit-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-hero h2,
+    .gallery-hero h2 {
+        font-size: 34px;
+    }
+
+    .main-nav {
+        gap: 18px;
+    }
 }
